@@ -1,0 +1,139 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --fondo-pagina: #f1f5f9;
+    --fondo-tarjeta: #ffffff;
+    --primario: #1e3a8a;
+    --primario-suave: #eff6ff;
+    --acento: #3b82f6;
+    --texto-principal: #1e293b;
+    --texto-secundario: #475569;
+    --borde-suave: #e2e8f0;
+    --fila-par: #f8fafc;
+}
+
+body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--fondo-pagina);
+    color: var(--texto-principal);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3rem 1.5rem;
+}
+
+header {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primario);
+    letter-spacing: -0.02em;
+}
+
+main {
+    width: 100%;
+    max-width: 900px;
+}
+
+
+/* Tarjeta contenedora de la tabla */
+
+#container {
+    background-color: var(--fondo-tarjeta);
+    border-radius: 12px;
+    padding: 1.75rem;
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+    overflow-x: auto;
+}
+
+
+/* Estilos de la tabla generada dinámicamente */
+
+#container table {
+    width: 100%;
+    border-collapse: collapse;
+    border: none;
+    text-align: left;
+    font-size: 0.95rem;
+}
+
+
+/* Título del pedido (<caption>) */
+
+#container caption {
+    caption-side: top;
+    text-align: left;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primario);
+    background-color: var(--primario-suave);
+    border-left: 4px solid var(--acento);
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.25rem;
+    border-radius: 0 8px 8px 0;
+}
+
+
+/* Cabecera de la tabla */
+
+#container thead th {
+    background-color: var(--primario);
+    color: #ffffff;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    padding: 0.9rem 1rem;
+    border: none;
+}
+
+#container thead th:first-child {
+    border-top-left-radius: 8px;
+}
+
+#container thead th:last-child {
+    border-top-right-radius: 8px;
+}
+
+
+/* Celdas y filas del cuerpo */
+
+#container tbody td {
+    padding: 0.9rem 1rem;
+    border: none;
+    border-bottom: 1px solid var(--borde-suave);
+    color: var(--texto-secundario);
+}
+
+
+/* Primera columna (Producto1, Producto2...) destacada */
+
+#container tbody td:first-child {
+    font-weight: 600;
+    color: var(--texto-principal);
+}
+
+
+/* Filas alternas (efecto cebra) y efecto hover */
+
+#container tbody tr:nth-child(even) {
+    background-color: var(--fila-par);
+}
+
+#container tbody tr:hover {
+    background-color: var(--primario-suave);
+    transition: background-color 0.2s ease;
+}
+
+#container tbody tr:last-child td {
+    border-bottom: none;
+}
