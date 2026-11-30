@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es-es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Objeto Navigator</title>
+</head>
+
+<body>
+    <header>
+        <h1>Métodos del objeto <em>Navigator</em></h1>
+    </header>
+    <main>
+        <section>
+            <h2>¿Están las cookies activadas en el navegador?</h2>
+            <p id="cookies"></p>
+            <h2>¿Está activado Java en el navegador?</h2>
+            <p id="java"></p>
+            <h2>¿Qué lenguaje usa el navegador?</h2>
+            <p id="language"></p>
+            <h2>¿Está el navegador trabajando online?</h2>
+            <p id="online"></p>
+        </section>
+    </main>
+    <script>
+        document.getElementById("cookies").innerHTML = navigator.cookieEnabled ? "Las cookies están activadas." : "Las cookies no están activadas.";
+        document.getElementById("java").innerHTML = navigator.javaEnabled() ? "El plugin de Java está activado en el navegador." : "El plugin de Java no está activado en el navegador";
+        document.getElementById("language").innerHTML = `El lenguaje actual del navegador es ${navigator.language}.`;
+        document.getElementById("online").innerHTML = navigator.onLine ? "El navegador está trabajando <em>on line</em>." : "El navegador no está trabajando <em>on line</em>.";
+    </script>
+</body>
+
+</html>

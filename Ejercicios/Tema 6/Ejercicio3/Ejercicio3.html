@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Objeto Screen</title>
+    <link rel="stylesheet" href="./css/Ejercicio3.css">
+</head>
+
+<body>
+    <header>
+        <h1>Propiedades y métodos del objeto <em>Screen</em></h1>
+    </header>
+    <main>
+        <button type="button" onclick="datosScreen();">Púlsame</button>
+        <section id="propiedades">
+
+        </section>
+    </main>
+    <script>
+        let tabla = `
+            <table>
+                <thead>
+                    <tr>
+                        <th>
+                            PROPIEDAD O MÉTODO
+                        </th>
+                        <th>
+                            RESULTADO
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <strong>
+                                availTop
+                            </strong>
+                        </td>
+                        <td>
+                            ${typeof screen.availTop === "undefined" ? "La propiedad <strong>availTop</strong> no está definida." : screen.availTop}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>
+                                availLeft
+                            </strong>
+                        </td>
+                        <td>
+                            ${typeof screen.availLeft === "undefined" ? "La propiedad <strong>availTop</strong> no está definida." : screen.availLeft}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>
+                                availHeight
+                            </strong>
+                        </td>
+                        <td>
+                            ${screen.availHeight}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>
+                                availWidth
+                            </strong>
+                        </td>
+                        <td>
+                            ${screen.availWidth}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>
+                                height
+                            </strong>
+                        </td>
+                        <td>
+                            ${screen.height}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>
+                                width
+                            </strong>
+                        </td>
+                        <td>
+                            ${screen.width}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>
+                                orientation
+                            </strong>
+                        </td>
+                        <td>
+                            ${screen.orientation}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>
+                                colorDepth
+                            </strong>
+                        </td>
+                        <td>
+                            ${screen.colorDepth}
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        `;
+
+        function datosScreen() {
+            document.getElementById("propiedades").innerHTML = tabla;
+        }
+    </script>
+</body>
+
+</html>
