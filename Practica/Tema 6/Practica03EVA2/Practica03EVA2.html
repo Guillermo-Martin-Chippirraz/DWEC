@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es-es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GuillermoMartínChippirraz_PRACTICA03T6EVA2</title>
+    <link rel="stylesheet" href="./css/Practica03EVA2.css">
+</head>
+
+<body>
+    <main>
+        <form action="/">
+            <button type="button" onclick="location.href = 'https://www.google.com/';">¡¡Nos vamos!!</button>
+        </form>
+    </main>
+    <script>
+        let time = 5;
+        let timer = setInterval(() => {
+            --time;
+
+            if (time <= 0) {
+                location.assign("https://duckduckgo.com/");
+            }
+        }, 1000);
+    </script>
+</body>
+
+</html>

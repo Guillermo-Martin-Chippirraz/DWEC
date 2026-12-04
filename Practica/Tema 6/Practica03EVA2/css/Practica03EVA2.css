@@ -1,0 +1,27 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+button {
+    position: absolute;
+    top: 50vw;
+    left: 50vw;
+    padding: 10px;
+    background-color: green;
+    color: white;
+    border: none;
+    border-radius: 999px;
+    transition: all 0.5s ease-in-out;
+    &:hover {
+        transform: translateY(-5px);
+        background-color: lightgreen;
+        box-shadow: 8px -8px 20px rgba(144, 238, 144, 0.18);
+    }
+    &:active {
+        transform: translate(5px);
+        background-color: darkgreen;
+        box-shadow: inset -8px 8px 20px rgba(0, 100, 0, 0.18);
+    }
+}
