@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es-es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 17</title>
+    <link rel="stylesheet" href="./css/Ejercicio18.css">
+</head>
+
+<body>
+    <main>
+        <form action="\">
+            <section>
+                <button class="activo" type="button" onclick="pulsado();">Púlsame</button>
+                <button class="activador" type="button" onclick="desactivar();">Desactiva el botón</button>
+            </section>
+        </form>
+        <script>
+            let boton = document.querySelectorAll("button");
+
+            function pulsado() {
+                boton[0].toggleAttribute("onclick");
+                if (boton[0].getAttribute("class") === "activo") {
+                    boton[0].setAttribute("class", "inactivo");
+
+                } else
+                    boton[0].setAttribute("class", "activo");
+            }
+
+            function desactivar() {
+                pulsado();
+                boton[1].setAttribute("onclick", "activar();");
+            }
+
+            function activar() {
+                pulsado();
+                boton[1].setAttribute("onclick", "desactivar();")
+            }
+        </script>
+    </main>
+</body>
+
+</html>

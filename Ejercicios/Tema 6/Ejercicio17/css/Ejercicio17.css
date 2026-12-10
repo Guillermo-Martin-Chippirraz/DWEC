@@ -1,0 +1,40 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+button {
+    position: relative;
+    top: 50vh;
+    left: 50vw;
+    padding: 2rem;
+    border: none;
+    border-radius: 999px;
+    color: white;
+    background-color: red;
+    box-shadow: 0 5px black;
+    transition: all 667ms ease-in-out;
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px black;
+        transition: all 2s ease-in-out;
+    }
+    &:active {
+        transform: translateY(5px);
+        box-shadow: none;
+        transition: all 1ms ease-in-out;
+    }
+    &.inactivo {
+        background-color: darkred;
+        transition: all 0s ease;
+        &:hover {
+            transform: none;
+            box-shadow: 0 5px black;
+        }
+        &:active {
+            transform: none;
+            box-shadow: 0 5px black;
+        }
+    }
+}

@@ -1,0 +1,29 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+li {
+    transition: color 2s ease-in-out 1s;
+}
+
+p {
+    margin-top: 2vh;
+}
+
+.verdura {
+    color: darkgreen;
+}
+
+.hortaliza {
+    color: darkorchid;
+}
+
+.carne {
+    color: darkred;
+}
+
+.legumbre {
+    color: darkgoldenrod;
+}

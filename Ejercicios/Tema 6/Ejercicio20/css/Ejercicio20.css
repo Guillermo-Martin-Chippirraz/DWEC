@@ -1,0 +1,31 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: black;
+}
+
+form {
+    width: 30vw;
+    height: 20vw;
+    position: absolute;
+    top: calc(50vh - 10vw);
+    left: 35vw;
+    background-color: cadetblue;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    padding: 5vw;
+    & label {
+        font-size: 1.2rem;
+        font-weight: 600;
+    }
+    & input {
+        margin: 5vh 5vw;
+        &:invalid {
+            background-color: red;
+        }
+    }
+}

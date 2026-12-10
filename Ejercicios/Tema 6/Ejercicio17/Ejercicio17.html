@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es-es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 17</title>
+    <link rel="stylesheet" href="./css/Ejercicio17.css">
+</head>
+
+<body>
+    <main>
+        <form action="\">
+            <button class="activo" type="button" onclick="pulsado();">Púlsame</button>
+        </form>
+        <script>
+            let boton = document.querySelector("button");
+
+            function pulsado() {
+                boton.toggleAttribute("onclick");
+                boton.setAttribute("class", "inactivo");
+            }
+        </script>
+    </main>
+</body>
+
+</html>

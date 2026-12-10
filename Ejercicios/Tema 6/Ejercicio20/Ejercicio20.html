@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 20</title>
+    <link rel="stylesheet" href="./css/Ejercicio20.css">
+</head>
+
+<body>
+    <form>
+        <label for="edad"> Escriba su edad: </label><br>
+        <input type="number" id="edad" name="edad" min="18" max="65">
+    </form>
+    <script>
+        let elemento = document.getElementById("edad");
+        let arrayAtributos = elemento.attributes
+        for (let i = 0; i < elemento.attributes.length; i++) {
+            console.log(`El atributo ${elemento.attributes[i].name} tiene como valor ${elemento.attributes[i].value}`);
+        };
+    </script>
+</body>
+
+</html>

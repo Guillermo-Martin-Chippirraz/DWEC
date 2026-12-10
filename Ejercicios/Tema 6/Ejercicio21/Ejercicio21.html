@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es-es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 21</title>
+    <link rel="stylesheet" href="./css/Ejercicio21.css">
+</head>
+
+<body>
+    <ul>
+        <li class="verdura">Lechuga</li>
+        <li class="verdura">Tomates</li>
+        <li class="carne">Pollo</li>
+        <li class="verdura">Remolacha</li>
+        <li class="carne">Ternera</li>
+        <li class="legumbre">Lentejas</li>
+        <li class="legumbre">Garbanzos</li>
+        <li class="carne">Cerdo</li>
+        <li class="verdura">Berenjena</li>
+        <li class="legumbre">Habas</li>
+    </ul>
+
+    <script>
+        let elementos = document.querySelectorAll("li");
+        for (elemento of elementos) {
+            if (elemento.getAttribute("class") === "verdura") {
+                if (elemento.textContent === "Tomates" || elemento.textContent === "Remolacha")
+                    elemento.style.fontWeight = "bold";
+                elemento.style["background-color"] = "green";
+            } else if (elemento.getAttribute("class") === "carne") {
+                elemento.style["background-color"] = "red";
+            } else {
+                elemento.style["background-color"] = "yellow";
+            }
+        }
+    </script>
+</body>
+
+</html>
