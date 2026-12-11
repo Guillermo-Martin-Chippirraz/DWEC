@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 22</title>
+    <link rel="stylesheet" href="./css/Ejercicio22.css">
+</head>
+
+<body>
+    <section>
+        <div id="transformable" class="transformable">¡¡Transfórmame!!</div>
+        <form>
+            <button type="button" class="convertir" onclick="convertir();">Convertir</button>
+            <button type="button" class="resetear" onclick="resetear()">Resetea</button>
+            <button type="button" class="intercambiar" onclick="intercambiar()">Intercambia</button>
+        </form>
+    </section>
+
+    <script>
+        const transformable = document.getElementById("transformable");
+        var clase1 = "colorear";
+        var clase2 = "mover";
+        var clase3 = "fondo";
+        var listaClases = [
+            clase1,
+            clase2,
+            clase3
+        ];
+
+        function convertir() {
+            let claseSeleccionada = parseInt(Math.random() * 7 + 1);
+            resetear();
+            switch (claseSeleccionada) {
+                case 1:
+                    transformable.classList.add(clase1);
+                    break;
+                case 2:
+                    transformable.classList.add(clase2);
+                    break;
+                case 3:
+                    transformable.classList.add(clase3);
+                    break;
+                case 4:
+                    transformable.classList.add(clase1, clase2);
+                    break;
+                case 5:
+                    transformable.classList.add(clase1, clase3);
+                    break;
+                case 6:
+                    transformable.classList.add(clase2, clase3);
+                    break;
+                case 7:
+                    transformable.classList.add(clase1, clase2, clase3);
+                    break;
+            }
+        }
+
+
+        function intercambiar() {
+            for (let clase of transformable.classList) {
+                if (clase !== "transformable") transformable.classList.toggle(clase);
+            }
+        }
+
+        function resetear() {
+            transformable.classList.remove(clase1, clase2, clase3);
+        }
+    </script>
+</body>
+
+</html>
