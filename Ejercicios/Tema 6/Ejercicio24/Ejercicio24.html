@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es-es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 24</title>
+    <link rel="stylesheet" href="./css/Ejercicio24.css">
+</head>
+
+<body>
+    <main>
+        <section id="s1">
+            <h1 id="titulo">Texto del título</h1>
+            <p id="parrafo1">Texto del <strong> párrafo1 </strong> completo.</p>
+            <p id="parrafo2">Texto del párrafo2</p>
+            <p id="parrafo3">Texto del párrafo3</p>
+        </section>
+
+        <section class="preguntasRespuestas">
+            <button type="button" onclick="nextAnswer();" data-answer="respuesta1">Siguiente respuesta</button>
+            <div>
+                <h2>¿Cuántos nodos hijo tiene la sección <strong>s1</strong></h2>
+                <p id="respuesta1" class="respuesta active"></p>
+            </div>
+            <div>
+                <h2>¿Y cuántos elementos?</h2>
+                <p id="respuesta2" class="respuesta"></p>
+            </div>
+            <div>
+                <h2>¿Cuál es el nombre del primer hijo de <strong>s1</strong>?</h2>
+                <p id="respuesta3" class="respuesta"></p>
+            </div>
+            <div>
+                <h2>Obtén el nombre de todos los elementos hijo de <strong>s1</strong>.</h2>
+                <p id="respuesta4" class="respuesta"></p>
+            </div>
+            <div>
+                <h2>Crea una variable llamada <strong>elHermano</strong> que contenga el elemento hermano siguiente de <strong>el1</strong>.</h2>
+                <p id="respuesta5" class="respuesta"></p>
+            </div>
+            <div>
+                <h2>Deberías estar en <strong>parrafo1</strong>, ¿cuántos elementos hijo tiene?</h2>
+                <p id="respuesta6" class="respuesta"></p>
+            </div>
+            <div>
+                <h2>Siguiendo en <strong>parrafo1</strong>, muestra el nombre y valor de sus elementos.</h2>
+                <p id="respuesta7" class="respuesta"></p>
+            </div>
+        </section>
+    </main>
+    <script>
+        const respuesta1 = document.getElementById("respuesta1");
+        const respuesta2 = document.getElementById("respuesta2");
+        const respuesta3 = document.getElementById("respuesta3");
+        const respuesta4 = document.getElementById("respuesta4");
+        const respuesta5 = document.getElementById("respuesta5");
+        const respuesta6 = document.getElementById("respuesta6");
+        const respuesta7 = document.getElementById("respuesta7");
+
+        const s1 = document.getElementById("s1");
+
+        respuesta1.innerHTML = `La sección <strong>s1</strong> tiene ${s1.childNodes.length} hijos.`;
+        respuesta2.innerHTML = `La sección <strong>s1</strong> tiene ${s1.childElementCount} elementos.`;
+
+        let el1 = s1.firstElementChild;
+
+        respuesta3.innerHTML = `El nombre del primer elemento hijo de <strong>s1</strong> es ${el1.nodeName}`;
+
+        let childNames = el1.nodeName;
+        let nextElementSibling = el1.nextElementSibling;
+        for (i = 0; i < s1.childElementCount - 1; i++) {
+            childNames += ", " + nextElementSibling.nodeName;
+            nextElementSibling = nextElementSibling.nextElementSibling;
+        }
+        respuesta4.innerHTML = `El nombre de los elementos hijo de <strong>s1</strong> es ${childNames}.`;
+
+        let elHermano = el1.nextElementSibling;
+        respuesta5.innerHTML = `El elemento almacenado en la variable <strong>elHermano</strong> es ${elHermano.nodeName}`;
+        respuesta6.innerHTML = `El elemento ${elHermano.nodeName} tiene ${elHermano.childElementCount} elementos hijos.`;
+
+        let elSobrino = elHermano.firstElementChild;
+        let nephewNames = "<ul><li>" + elSobrino.nodeName + ":'" + elSobrino.textContent + "''.</li>";
+        let nextElementNephew = elSobrino.nextElementNephew;
+        for (i = 0; i < elSobrino.childElementCount - 1; i++) {
+            nephewNames += "<li>" + nextElementNephew.nodeName + ":'" + nextElementNephew.textContent + "''.</li>";
+            nextElementNephew = nextElementNephew.nextElementSibling;
+        }
+
+        function nextAnswer() {
+            let actualAnswer = document.querySelector("button").dataset.answer;
+            let answers = document.querySelectorAll("p");
+            let nextAnswerOrd = parseInt(actualAnswer.charAt(actualAnswer.length - 1)) + 1;
+            for (let paragrafh of answers) {
+                if (paragrafh.id.includes("respuesta") && paragrafh.id === actualAnswer) {
+                    paragrafh.classList.remove("active");
+                    paragrafh.parentNode.nextElementSibling.lastElementChild.classList.add("active");
+                }
+            }
+
+            if (nextAnswerOrd >= 7) {
+                document.querySelector("button").dataset.answer = "respuesta1";
+                document.getElementById("parrafo1").innerHTML += `<br><br>El nombre de los elementos hijos y su respectivo contenido en este elemento es: ${nephewNames}`;
+            } else document.querySelector("button").dataset.answer = "respuesta" + nextAnswerOrd;
+        }
+    </script>
+</body>
+
+</html>

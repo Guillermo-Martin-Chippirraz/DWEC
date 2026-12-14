@@ -1,0 +1,71 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: black;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 1vh;
+    align-items: center;
+    justify-content: center;
+}
+
+section {
+    width: 50vw;
+    height: auto;
+    padding: 5vw;
+    border: none;
+    border-radius: 10px;
+    color: white;
+}
+
+#s1 {
+    margin-top: 5vh;
+    background-color: cadetblue;
+}
+
+.preguntasRespuestas {
+    position: relative;
+    height: auto;
+    overflow: hidden;
+    background-color: darkgreen;
+    transition: all 1s ease-in-out;
+}
+
+button {
+    background-color: lightgreen;
+    color: white;
+    border: none;
+    padding: 1vh;
+    border-radius: 999px;
+    font-size: 1.2rem;
+    box-shadow: 8px 20px 5px rgba(0, 0, 0, 0.18);
+    transition: all 500ms ease;
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: 8px 25px 5px rgba(0, 0, 0, 0.18);
+        transition: all 1s ease;
+    }
+    &:active {
+        transform: translateY(5px);
+        box-shadow: none;
+        transition: all 100ms ease;
+    }
+}
+
+div:has(p) {
+    position: absolute;
+    top: 10vh;
+    left: 5vw;
+    transform: translateX(100vw);
+    transition: transform 1s ease-in-out;
+    &>p.active {
+        transform: none;
+    }
+}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es-es">
 
 <head>
     <meta charset="UTF-8">
@@ -13,8 +13,8 @@
         <div id="transformable" class="transformable">¡¡Transfórmame!!</div>
         <form>
             <button type="button" class="convertir" onclick="convertir();">Convertir</button>
-            <button type="button" class="resetear" onclick="resetear()">Resetea</button>
-            <button type="button" class="intercambiar" onclick="intercambiar()">Intercambia</button>
+            <button type="button" class="resetear" onclick="resetear();">Resetea</button>
+            <button type="button" class="intercambiar" onclick="intercambiar();">Intercambia</button>
         </form>
     </section>
 
@@ -57,15 +57,26 @@
             }
         }
 
+        let actualClassList = [];
 
         function intercambiar() {
-            for (let clase of transformable.classList) {
-                if (clase !== "transformable") transformable.classList.toggle(clase);
+            /*TODO*/
+            let count = transformable.classList.length;
+            if (count > 1) {
+                actualClassList = [];
+                for (let itemClass of transformable.classList) {
+                    if (itemClass !== "transformable")
+                        actualClassList.push(itemClass);
+                }
             }
+
+            let index = parseInt(Math.random() * count + 1);
+            transformable.classList.toggle(actualClassList[index]);
         }
 
         function resetear() {
-            transformable.classList.remove(clase1, clase2, clase3);
+            /*TODO*/
+            transformable.classList.remove(listaClases);
         }
     </script>
 </body>

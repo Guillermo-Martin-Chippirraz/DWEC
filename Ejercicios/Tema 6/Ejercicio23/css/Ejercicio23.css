@@ -1,0 +1,23 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    text-align: center;
+    background-color: black;
+}
+
+section {
+    position: absolute;
+    width: 50vw;
+    height: auto;
+    top: 30vh;
+    left: 25vw;
+    padding: 5vw;
+    border: none;
+    border-radius: 10px;
+    background-color: cadetblue;
+    color: white;
+}
