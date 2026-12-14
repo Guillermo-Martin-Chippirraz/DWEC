@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es-es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GuillermoMartínChippirraz_PRACTICA06EVA2</title>
+</head>
+
+<body>
+    <main>
+        <h1>Sexo</h1>
+        <p>
+            El sexo biológico se define como la totalidad de las características de la estructura, funciones, fenotipo y genotipo de un organismo biológico, es decir, tanto a los órganos sexuales externos como a los caracteres sexuales secundarios derivados, los
+            cromosomas sexuales y las estructuras reproductivas internas. El sexo es un carácter biológico propio de los organismos con reproducción sexual que implica recombinación de material genético de individuos de diferente sexo. Esto determina
+            si el individuo surgido de esta combinación producirá células masculinas (espermatozoides), o células femeninas (óvulos). Para la mayoría de los humanos los indicadores anatómicos del sexo se alinean de un modo binario, siendo su sexo masculino
+            o femenino. La reproducción sexual implica la combinación de células especializadas llamadas gametos para formar hijos que heredan el material genético, y por tanto los rasgos y naturaleza de ambos padres. Los gametos pueden ser idénticos
+            en forma y función (isogametos), pero en algunos casos han evolucionado hacia una asimetría de tal manera que hay dos tipos de gametos específicos por sexo (heterogametos): los gametos masculinos son pequeños, móviles, y optimizados para el
+            transporte de su información genética a cierta distancia; mientras que los gametos femeninos son grandes, no móviles y contienen los nutrientes necesarios para el desarrollo temprano del organismo joven. El sexo de un organismo se define por
+            los gametos que produce: los del sexo masculino producen gametos masculinos (espermatozoides) mientras que los de sexo femenino producen gametos femeninos (óvulos), los organismos individuales que producen tanto gametos masculinos como gametos
+            femeninos se denominan hermafroditas. En la especie humana no existe el hermafroditismo, pero sí la intersexualidad (anteriormente llamada seudohermafroditismo), una anomalía física congénita que, en apariencia, tiene similitudes con el hermafroditismo.
+            Con frecuencia las diferencias físicas se asocian con el sexo del organismo; este dimorfismo sexual puede reflejar las presiones reproductivas diferentes de cada sexo. En la sexualidad humana el sexo biológico constituye uno de elementos de
+            la identidad sexual, junto a la identidad de género, la expresión de género y la orientación sexual. Sin embargo, también pueden darse variaciones intersexuales que son propias de las especies animales. La intersexualidad hace que el individuo
+            nazca con una anatomía reproductiva o sexual que no se ajusta completamente a lo que se espera de un cuerpo femenino o un cuerpo masculino, debido a que el individuo nace con genitales o rasgos no normativos
+        </p>
+        <form>
+            <button type="button" onclick="bloquearContenido();">Censurar contenido</button>
+        </form>
+    </main>
+    <footer>
+        Texto extraído del artículo 'Sexo' <a href="https://es.wikipedia.org/wiki/Sexo">Wikipedia</a>
+    </footer>
+    <script>
+        function bloquearContenido() {
+            //Se declara la constante cuerpo y se le asigna el elemento body
+            const cuerpo = document.body;
+
+            //Se declara la constante regex y se le asigna la expresión regular más adecuada para la palabra a censurar
+            const regex = /\bsexo\b/gi;
+
+            //Se declara la función recorrer con el parámetro nodo que engloba toda la lógica para recorrer el DOM
+            function recorrer(nodo) {
+                //Se abre un bucle for..of para los elementos del array creado a partir de los hijos del nodo pasado por parámetros
+                for (const hijo of Array.from(nodo.childNodes)) {
+                    /*Si el hijo es un nodo de tipo texto y su valor contiene alguna coincidencia con la expresión regular se entra
+                    a la siguiente expresión regular*/
+                    if (hijo.nodeType === Node.TEXT_NODE && regex.test(hijo.nodeValue)) {
+                        //Se pone a cero la propiedad lastIndex de la expresión regular
+                        regex.lastIndex = 0;
+                        /*Se informa por consola que se han encontrado coincidencias con el nombre del nodo y el contenido del hijo con
+                        propósitos de depuración*/
+                        console.log(`Encontrado en ${nodo.nodeName}: ${hijo.nodeValue}`);
+
+                        //Se declara la constante texto y se le asigna el valor del hijo
+                        const texto = hijo.nodeValue;
+                        //Se declara la variable ultimoIndice y se inicializa a 0
+                        let ultimoIndice = 0;
+
+                        //Se abre un bucle for..of para el array de coincidencias en el texto de la expresión regular
+                        for (const match of texto.matchAll(regex)) {
+                            //Se declara la constante inicio y se le asigna el índice actual en el array de coincidencias
+                            const inicio = match.index;
+                            //Si el cardinal del índice actual es mayor que el del último índice se entra en la siguiente estructura
+                            if (inicio > ultimoIndice) {
+                                /*Se inserta un nuevo nodo de texto antes del hijo en el nodo y se le asigna todo el texto original sin la cadena
+                                de texto entre ambos índices*/
+                                nodo.insertBefore(
+                                    document.createTextNode(texto.slice(ultimoIndice, inicio)),
+                                    hijo
+                                );
+                            }
+
+                            //Se declara la constante span y se asigna a ella un nuevo elemento span
+                            const span = document.createElement("span");
+                            //Se asigna el nuevo contenido al elemento span
+                            span.textContent = "Contenido bloqueado";
+                            //Se asigna el color de fondo rojo al elemento span
+                            span.style.backgroundColor = "red";
+                            //Se asigna el peso de fuente <<negrita>> al contenido del elemento span
+                            span.style.fontWeight = "bold";
+                            //Se inserta el span antes del hijo del nodo, sustituyendo así a la palabra a censurar
+                            nodo.insertBefore(span, hijo);
+
+                            //Se asigna a ultimoIndice la suma del índice actual y la longitud de la primera coincidencia
+                            ultimoIndice = inicio + match[0].length;
+                        }
+
+                        //Si el valor del último índice es inferior que la longitud total del texto, se entra en la siguiente estructura
+                        if (ultimoIndice < texto.length) {
+                            //Se inserta un nodo de texto previo al hijo en el nodo con todo el texto tras el último índice
+                            nodo.insertBefore(
+                                document.createTextNode(texto.slice(ultimoIndice)),
+                                hijo
+                            );
+                        }
+
+                        //Se elimina el hijo del nodo
+                        nodo.removeChild(hijo);
+                    } else if (hijo.nodeType === Node.ELEMENT_NODE && !["SCRIPT", "STYLE"].includes(hijo.tagName)) {
+                        /*En caso de que el hijo sea un elemento y este no sea ni un script ni un style (evitando así sobreescribir nuestro código)
+                        se invoca recursivamente a la función con el hijo como parámetro*/
+                        recorrer(hijo);
+                    }
+                }
+            }
+
+            //Se invoca a la función recién creada y se le asigna el cuerpo como parámetro
+            recorrer(cuerpo);
+
+            //Se abre un bucle for..of para cada span del documento
+            for (const span of document.querySelectorAll("span")) {
+                //Se asigna el color rojo de fondo al contenido del span
+                span.style.backgroundColor = "red";
+                //Se asigna el peso de fuente <<negrita>> al contenido del span
+                span.style.fontWeight = "bold";
+            }
+        }
+    </script>
+</body>
+
+</html>
