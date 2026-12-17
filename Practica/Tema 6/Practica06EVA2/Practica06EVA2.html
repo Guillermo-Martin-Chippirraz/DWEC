@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es-es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GuillermoMartínChippirraz_PRACTICA06T6EVA2</title>
+    <link rel="stylesheet" href="./css/Practica06EVA2.css">
+</head>
+
+<body>
+    <main>
+        <p id="resultado" class="resultado"></p>
+        <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Ad id, molestias labore minus possimus nulla atque laboriosam provident maxime laborum, dolore consequuntur libero porro expedita debitis maiores exercitationem omnis itaque.</p>
+        <p>Quas velit et porro, optio dolorum, quod omnis cum quo suscipit officiis minima ex eum molestiae eaque nobis fugit laudantium facilis error corrupti unde? Laborum sint rem impedit ea molestias.</p>
+        <p>Tenetur deleniti blanditiis at excepturi, ipsa harum culpa alias rem. In molestiae eius asperiores facilis recusandae ab, quis animi doloremque magnam, voluptate suscipit alias quam? Officiis recusandae distinctio odio cumque?</p>
+        <p>Tempora, accusamus ducimus alias nisi animi nobis quae quibusdam sequi amet laudantium? Vero sequi aspernatur deleniti. Tempore, iusto. Doloribus non necessitatibus ex obcaecati eligendi ullam qui reprehenderit minus consectetur fuga.</p>
+        <p>Autem, vero deleniti error animi nesciunt, aliquid nobis ut, recusandae fuga sequi ullam optio saepe ea fugiat dolore dolorum magni. Commodi minus laborum, nihil nemo reprehenderit quia nostrum ipsa vitae.</p>
+        <p>Voluptatibus quos minus id voluptas perspiciatis similique? Accusantium, fuga consequuntur. Tempore voluptate molestias at quos nesciunt consequuntur reiciendis, fuga temporibus quam. Eos impedit quidem eius eaque reiciendis mollitia dolorum nihil!</p>
+        <p>Molestiae, cumque esse! Id porro voluptate quam perferendis. Perferendis debitis unde commodi aliquam, dignissimos totam laboriosam, pariatur nesciunt in facilis illo magni aspernatur, iste sed incidunt ipsum voluptate id ipsa?</p>
+        <p>Officia deleniti laudantium rerum facere voluptas dolorem fugit, ipsum autem quam. Impedit reiciendis, ea perferendis eos ducimus modi eius porro sed. Alias quia expedita eaque eius possimus aspernatur maxime adipisci!</p>
+        <p>Minima blanditiis voluptatum atque. Maiores eum earum dolore reiciendis vitae voluptatem ad ab quisquam porro voluptate explicabo nostrum pariatur corrupti magnam, corporis fugiat! Incidunt necessitatibus veniam voluptatem similique id aspernatur.</p>
+        <p>Quis minima porro blanditiis quos voluptas rerum corrupti harum aliquid ut! Modi, dignissimos? Assumenda sapiente laudantium sed necessitatibus quidem tenetur recusandae, distinctio repudiandae. Et veniam sit impedit culpa, odit incidunt.</p>
+    </main>
+    <script>
+        function cuentaPalabras() {
+            const parrafos = document.querySelectorAll("p");
+            const regex = /\s*/
+            let numEspacios = 0;
+            parrafos.forEach(parrafo => {
+                parrafo.textContent.trim();
+                parrafo.textContent.replace(regex, ' ');
+                for (caracter of parrafo.textContent) {
+                    if (caracter === ' ')
+                        numEspacios++;
+                }
+            })
+            document.getElementById("resultado").innerText = "El número de palabras total del texto es de " + numEspacios;
+            document.getElementById("resultado").style.fontWeight = "bold";
+        }
+        cuentaPalabras();
+    </script>
+</body>
+
+</html>

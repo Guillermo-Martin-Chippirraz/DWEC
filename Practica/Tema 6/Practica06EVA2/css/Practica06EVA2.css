@@ -1,0 +1,19 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+p {
+    text-align: justify;
+    font-size: 1.1rem;
+    &:nth-child(odd) {
+        background-color: #cccccc;
+    }
+}
+
+.resultado {
+    margin: 5vh 0;
+    font-size: 1.5rem;
+    text-align: center;
+}
