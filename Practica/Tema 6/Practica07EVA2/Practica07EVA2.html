@@ -1,0 +1,85 @@
+<!--Código basado en el «Código 1» de los apuntes del tema 6-->
+<!DOCTYPE html>
+<html lang="es-es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GuillermoMartínChippirraz_PRACTICA07T6EVA2</title>
+    <link rel="stylesheet" href="./css/Practica07EVA2.css">
+</head>
+
+<body>
+    <p id="arbol"></p>
+    <main>
+        <section id="s1">
+            <h1>Título</h1>
+            <p>Ejemplo de documento <strong>DOM</strong> Visión en árbol</p>
+        </section>
+        <section id="s2">
+            <p>Aquí sólo hay texto</p>
+        </section>
+    </main>
+
+</body>
+<script>
+    const documento = document.querySelector("html");
+    const arbol = document.getElementById("arbol");
+    arbol.appendChild(document.createElement("ul")).appendChild(document.createElement("li"));
+
+    function recorrer(raiz, liActual = false) {
+        if (raiz.id === "arbol") return;
+        if (!liActual) {
+            const lista = arbol.querySelectorAll("li");
+            if (lista.length > 0) {
+                liActual = lista[lista.length - 1];
+            } else {
+                const ulRaiz = arbol.querySelector("ul") || arbol.appendChild(document.createElement("ul"));
+                liActual = document.createElement("li");
+                ulRaiz.appendChild(liActual);
+            }
+        }
+
+        liActual.appendChild(document.createElement("span")).textContent = raiz.nodeName;
+        if (raiz.hasAttributes()) {
+            const ulAtributos = document.createElement("ul");
+            const liCabeceraAttr = document.createElement("li");
+            liCabeceraAttr.textContent = "Atributos: ";
+
+            const ulListaAttr = document.createElement("ul");
+            for (const atributo of raiz.attributes) {
+                const liAttr = document.createElement("li");
+                liAttr.textContent = `${atributo.name}: ${atributo.value}`;
+                ulListaAttr.appendChild(liAttr);
+            }
+
+            liCabeceraAttr.appendChild(ulListaAttr);
+            ulAtributos.appendChild(liCabeceraAttr);
+            liActual.appendChild(ulAtributos);
+        }
+        if (raiz.childElementCount > 0) {
+            const ulHijos = document.createElement("ul");
+            const liCabeceraHijos = document.createElement("li");
+            liCabeceraHijos.textContent = "Hijos: ";
+
+            const ulListaHijos = document.createElement("ul");
+            let hijo = raiz.firstElementChild;
+
+            while (hijo) {
+                const liHijo = document.createElement("li");
+                ulListaHijos.append(liHijo),
+                    recorrer(hijo, liHijo);
+                hijo = hijo.nextElementSibling;
+            }
+
+            liCabeceraHijos.appendChild(ulListaHijos);
+            ulHijos.appendChild(liCabeceraHijos);
+            liActual.appendChild(ulHijos);
+        }
+
+    }
+
+    recorrer(documento);
+</script>
+
+</html>

@@ -1,0 +1,31 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', Courier, monospace;
+    background-image: linear-gradient(to bottom, #7C9678, #41633C, #183314);
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: white;
+}
+
+main {
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    margin: 2vh auto;
+    text-align: center;
+}
+
+p {
+    text-align: center;
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+#arbol {
+    text-align: left;
+}
