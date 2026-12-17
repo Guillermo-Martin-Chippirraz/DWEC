@@ -27,12 +27,21 @@
     const arbol = document.getElementById("arbol");
     arbol.appendChild(document.createElement("ul")).appendChild(document.createElement("li"));
 
-    function recorrer(raiz, liActual = false) {
-        if (raiz.id === "arbol") return;
+    // Recorre un subárbol del DOM y vuelca su estructura (nombre, atributos e hijos elemento)
+    // dentro de una lista anidada en #arbol.
+    function recorrer(raiz, liActual) {
+        // Se evitan bucles infinitos si se pasa el propio contenedor del árbol como raíz
+        if (!raiz || raiz.id === "arbol") return;
+
+        const arbol = document.getElementById("arbol");
+        if (!arbol) return;
+
+        // En la primera llamada no se suele tener un <li> destino: se reutiliza el último existente
+        // o se inicializa la lista raíz si #arbol está vacío.
         if (!liActual) {
-            const lista = arbol.querySelectorAll("li");
-            if (lista.length > 0) {
-                liActual = lista[lista.length - 1];
+            const lis = arbol.querySelectorAll("li");
+            if (lis.length > 0) {
+                liActual = lis[lis.length - 1];
             } else {
                 const ulRaiz = arbol.querySelector("ul") || arbol.appendChild(document.createElement("ul"));
                 liActual = document.createElement("li");
@@ -40,13 +49,20 @@
             }
         }
 
-        liActual.appendChild(document.createElement("span")).textContent = raiz.nodeName;
+        // Se usa un <span> en vez de asignar textContent directo a liActual para no machacar
+        // los <ul> hijos que añadiremos después.
+        const spanNombre = document.createElement("span");
+        spanNombre.textContent = raiz.nodeName;
+        liActual.appendChild(spanNombre);
+
+        // Sólo se pinta el bloque de atributos si el nodo tiene alguno
         if (raiz.hasAttributes()) {
             const ulAtributos = document.createElement("ul");
             const liCabeceraAttr = document.createElement("li");
-            liCabeceraAttr.textContent = "Atributos: ";
+            liCabeceraAttr.textContent = "Atributos:";
 
             const ulListaAttr = document.createElement("ul");
+            // raiz.attributes es un NamedNodeMap de objetos Attr
             for (const atributo of raiz.attributes) {
                 const liAttr = document.createElement("li");
                 liAttr.textContent = `${atributo.name}: ${atributo.value}`;
@@ -57,18 +73,21 @@
             ulAtributos.appendChild(liCabeceraAttr);
             liActual.appendChild(ulAtributos);
         }
+
+        // Se baja recursivamente sólo por nodos elemento (se ignora texto en blanco / comentarios)
         if (raiz.childElementCount > 0) {
             const ulHijos = document.createElement("ul");
             const liCabeceraHijos = document.createElement("li");
-            liCabeceraHijos.textContent = "Hijos: ";
+            liCabeceraHijos.textContent = "Hijos:";
 
             const ulListaHijos = document.createElement("ul");
             let hijo = raiz.firstElementChild;
 
             while (hijo) {
+                // Se crea el <li> antes de la llamada recursiva para que cada hijo pinte en su propio hueco
                 const liHijo = document.createElement("li");
-                ulListaHijos.append(liHijo),
-                    recorrer(hijo, liHijo);
+                ulListaHijos.appendChild(liHijo);
+                recorrer(hijo, liHijo);
                 hijo = hijo.nextElementSibling;
             }
 
@@ -76,8 +95,8 @@
             ulHijos.appendChild(liCabeceraHijos);
             liActual.appendChild(ulHijos);
         }
-
     }
+
 
     recorrer(documento);
 </script>
